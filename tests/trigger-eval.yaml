@@ -1,0 +1,30 @@
+# Trigger regression tests for esquisse skill
+
+should_trigger:
+  - "Build me a personal finance dashboard web app from scratch"
+  - "Design a 3D dungeon boss arena for mobile"
+  - "Create a pitch deck for my new coffee subscription"
+  - "Write a prompt to give another AI to build my entire RPG inventory system"
+  - "Plan a 60-second product launch video"
+  - "에스키스 먼저 잡고 시작하자"
+  - "우리 동네 가게 예약 사이트 만들어줘"
+  - "큰 그림부터 잡아줘, 새 앱 만들려고"
+  - "구도 잡아줘 보스전 맵 만들건데"
+  - "구조 먼저 잡아줘, 웹앱 새로 만들려고"
+  - "Sketch first before building a landing page"
+
+should_not_trigger:
+  - "What is the capital of South Korea?"
+  - "Fix this NullReferenceException on line 42"
+  - "Translate this paragraph into English"
+  - "Change this button color from blue to red"
+  - "Summarize the email I just pasted"
+  - "Skip planning and just build the login form now"
+  - "바로 만들어줘, 설명 생략하고"
+  - "질문하지 말고 바로 코드 짜줘"
+  - "What does esquisse mean in art?"
+  - "What is a software blueprint?"
+  - "보스전 맵 구도 잡는 원리가 뭐야?"
+  - "Build a single-page HTML form with exact fields: name, email, submit button, blue #2563eb button, centered 400px card"
+  - "Rename variable foo to bar"
+  - "Give me 5 quick name ideas for a cat"
