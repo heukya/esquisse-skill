@@ -42,4 +42,4 @@ jobs:
           assert len(evals.get("should_trigger", [])) >= 10
           assert len(evals.get("should_not_trigger", [])) >= 10
           print(f"PASS: SKILL.md ({len(lines)} lines) + trigger-eval.yaml ({len(evals['should_trigger'])} pos / {len(evals['should_not_trigger'])} neg)")
-          PYㄴ
+          PY
