@@ -1,0 +1,45 @@
+name: Lint SKILL.md and Eval Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Validate SKILL.md and tests/trigger-eval.yaml
+        run: |
+          python3 - << 'PY'
+          import yaml
+
+          with open("SKILL.md", "r", encoding="utf-8") as f:
+              text = f.read()
+          lines = text.splitlines()
+          assert text.startswith("---\n"), "Missing YAML frontmatter opening ---"
+          parts = text.split("---", 2)
+          assert len(parts) >= 3, "Missing YAML frontmatter closing ---"
+          meta = yaml.safe_load(parts[1])
+          assert isinstance(meta, dict), "Frontmatter must be a YAML mapping"
+          assert meta.get("name") == "esquisse", f"Unexpected name: {meta.get('name')}"
+          assert isinstance(meta.get("description"), str) and len(meta["description"]) <= 1024
+          assert len(lines) <= 150, f"SKILL.md too long: {len(lines)} lines"
+          assert "—" not in text and "–" not in text, "Remove em-dash or en-dash"
+
+          with open("tests/trigger-eval.yaml", "r", encoding="utf-8") as f:
+              evals = yaml.safe_load(f)
+          assert len(evals.get("should_trigger", [])) >= 10
+          assert len(evals.get("should_not_trigger", [])) >= 10
+          print(f"PASS: SKILL.md ({len(lines)} lines) + trigger-eval.yaml ({len(evals['should_trigger'])} pos / {len(evals['should_not_trigger'])} neg)")
+          PYㄴ
