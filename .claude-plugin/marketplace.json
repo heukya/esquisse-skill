@@ -1,0 +1,13 @@
+{
+  "name": "heukya-skills",
+  "owner": {
+    "name": "heukya"
+  },
+  "plugins": [
+    {
+      "name": "esquisse",
+      "source": "./",
+      "description": "Fast 1-screen sketch & cost gate before building."
+    }
+  ]
+}
