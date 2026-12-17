@@ -1,0 +1,27 @@
+name: Trigger Bug Report
+description: Report a false positive (triggered too early) or false negative (missed a big build)
+title: "[trigger] "
+labels: ["trigger-eval"]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: AI Agent Used
+      placeholder: Claude Code / Cursor / Codex / Gemini
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Exact Prompt
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Issue Type
+      options:
+        - False Positive (should NOT have triggered)
+        - False Negative (SHOULD have triggered)
+    validations:
+      required: true
