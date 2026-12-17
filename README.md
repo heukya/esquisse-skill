@@ -20,7 +20,16 @@ In art and architecture, an *esquisse* is the fast thumbnail sketch professional
 They pair cleanly: `brainstorm -> esquisse -> build`.
 
 ## Install
+### One-Line Install (skills.sh)
+```bash
+npx skills add heukya/esquisse-skill
+```
 
+### Claude Code Plugin Marketplace
+```bash
+claude plugin marketplace add heukya/esquisse-skill
+claude plugin install esquisse@heukya-skills
+```
 ### Claude Code
 ```bash
 git clone https://github.com/heukya/esquisse-skill.git ~/.claude/skills/esquisse
