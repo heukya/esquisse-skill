@@ -1,0 +1,10 @@
+{
+  "name": "esquisse",
+  "version": "2.2.0",
+  "description": "Fast 1-screen sketch & cost gate before building.",
+  "author": {
+    "name": "heukya"
+  },
+  "license": "MIT",
+  "skills": "./"
+}
